@@ -1,0 +1,12 @@
+<resources>
+    <!-- Light mode -->
+    <color name="status_bar_color">#004D40</color>
+    <color name="nav_bar_color">#00695C</color>
+
+    <!-- Dark mode -->
+    <color name="status_bar_color_dark">#00251A</color>
+    <color name="nav_bar_color_dark">#003D33</color>
+
+    <!-- Splash screen background -->
+    <color name="splash_background">#FFFFFF</color>
+</resources>

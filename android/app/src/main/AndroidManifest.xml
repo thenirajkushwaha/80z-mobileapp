@@ -1,0 +1,97 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Permissions -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
+    <application
+        android:label="80z"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+
+        <!-- =====================================
+             PHONEPE SDK — REQUIRED ACTIVITIES
+             ===================================== -->
+
+        <!-- PhonePe Checkout Activity -->
+        <activity
+            android:name="com.phonepe.android.sdk.ui.activity.PhonePePGActivity"
+            android:exported="false" />
+
+        <!-- PhonePe Redirect / Callback Activity -->
+        <activity
+            android:name="com.phonepe.android.sdk.ui.activity.PhonePePaymentActivity"
+            android:exported="false" />
+
+        <!-- =====================================
+             YOUR MAIN FLUTTER ACTIVITY
+             ===================================== -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+    android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <!-- Flutter theme -->
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+
+            <!-- Launcher -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+
+            <!-- PhonePe deep link callback -->
+<intent-filter>
+    <action android:name="android.intent.action.VIEW"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+    <category android:name="android.intent.category.BROWSABLE"/>
+    <data
+        android:scheme="eightyz"
+        android:host="pg-return" />
+</intent-filter>
+
+        </activity>
+
+        <!-- Flutter embedding -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+
+        <activity
+            android:name="com.phonepe.android.sdk.ui.PhonePeActivity"
+            android:exported="true"
+            android:launchMode="singleTask" />
+    </application>
+
+    <!-- =====================================
+         QUERIES (MANDATORY FOR ANDROID 11+)
+         ===================================== -->
+
+    <queries>
+        <!-- Allow checking PhonePe app -->
+        <package android:name="com.phonepe.app" />
+        <package android:name="com.phonepe.mockapp" />
+
+        <!-- Required for UPI deep links -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="upi"/>
+        </intent>
+
+        <!-- Flutter process text -->
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+
+</manifest>
